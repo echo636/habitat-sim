@@ -90,6 +90,14 @@ struct RenderTarget::Impl {
                                    size);
     }
 
+    if (flags_ & Flag::CudaDepthAttachment) {
+        cudaDepthTexture_
+            .setMinificationFilter(Mn::GL::SamplerFilter::Nearest)
+            .setMagnificationFilter(Mn::GL::SamplerFilter::Nearest)
+            .setWrapping(Mn::GL::SamplerWrapping::ClampToEdge)
+            .setStorage(1, Mn::GL::TextureFormat::R32F, size);
+    }
+
     framebuffer_ = Mn::GL::Framebuffer{{{}, size}};
     if (flags_ & Flag::RgbaAttachment) {
       framebuffer_.attachRenderbuffer(RgbaBufferAttachment, colorBuffer_);
@@ -98,6 +106,12 @@ struct RenderTarget::Impl {
       framebuffer_.attachTexture(ObjectIdTextureColorAttachment,
                                  objectIdTexture_, 0);
     }
+
+    if (flags_ & Flag::CudaDepthAttachment) {
+        // 使用 ColorAttachment(2)，因为 1 被 objectId 占用了
+        framebuffer_.attachTexture(Mn::GL::Framebuffer::ColorAttachment(2), cudaDepthTexture_, 0);
+    }
+
     if (flags_ & Flag::DepthTextureAttachment) {
       framebuffer_.attachTexture(Mn::GL::Framebuffer::BufferAttachment::Depth,
                                  depthRenderTexture_, 0);
@@ -265,6 +279,14 @@ struct RenderTarget::Impl {
                    depthRenderTexture_);
     return depthRenderTexture_;
   }
+
+  Magnum::GL::Renderbuffer& getColorRenderbuffer() { 
+    CORRADE_ASSERT(flags_ & Flag::RgbaAttachment,
+                    "RenderTarget::Impl::getColorRenderbuffer(): this render target was not created with depth texture enabled.",
+                    colorBuffer_);
+    return colorBuffer_;
+  }
+
   Magnum::GL::Texture2D& getObjectIdTexture() {
     CORRADE_ASSERT(
         flags_ & Flag::ObjectIdAttachment,
@@ -272,6 +294,15 @@ struct RenderTarget::Impl {
         "was not created with object id texture enabled.",
         objectIdTexture_);
     return objectIdTexture_;
+  }
+
+  Magnum::GL::Texture2D& getCudaDepthTexture() {
+    CORRADE_ASSERT(
+        flags_ & Flag::CudaDepthAttachment,
+        "RenderTarget::Impl::getCudaDepthTexture(): this render target was "
+        "not created with CudaDepthAttachment.",
+        cudaDepthTexture_);
+    return cudaDepthTexture_;
   }
 
 #ifdef ESP_BUILD_WITH_CUDA
@@ -371,6 +402,7 @@ struct RenderTarget::Impl {
   Mn::GL::Texture2D objectIdTexture_;
   Mn::GL::Texture2D depthRenderTexture_;
   Mn::GL::Framebuffer framebuffer_;
+  Mn::GL::Texture2D cudaDepthTexture_;
 
   Mn::Vector2 depthUnprojection_;
   gfx_batch::DepthShader* depthShader_;
@@ -446,6 +478,14 @@ Mn::GL::Texture2D& RenderTarget::getDepthTexture() {
 
 Mn::GL::Texture2D& RenderTarget::getObjectIdTexture() {
   return pimpl_->getObjectIdTexture();
+}
+
+Mn::GL::Renderbuffer& RenderTarget::getColorRenderbuffer() {
+  return pimpl_->getColorRenderbuffer();
+}
+
+Mn::GL::Texture2D& RenderTarget::getCudaDepthTexture() {
+    return pimpl_->getCudaDepthTexture();
 }
 
 void RenderTarget::tryDrawHbao() {

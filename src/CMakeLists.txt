@@ -65,15 +65,11 @@ option(BUILD_WITH_AUDIO "Build Habitat-Sim with Audio sensor" OFF)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 if(NOT CMAKE_BUILD_TYPE)
-  set(
-    CMAKE_BUILD_TYPE
-    RelWithDebInfo
-    CACHE STRING
-          "Choose build, options are: None Debug Release RelWithDebInfo MinSizeRel"
-          FORCE
-  )
+  set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
 endif()
+
 if(CMAKE_INTERPROCEDURAL_OPTIMIZATION)
   # Policy that enables INTERPROCEDURAL_OPTIMIZATION
   set(CMAKE_POLICY_DEFAULT_CMP0069 NEW)

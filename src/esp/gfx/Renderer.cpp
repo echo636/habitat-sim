@@ -28,6 +28,7 @@
 #include "esp/gfx_batch/DepthUnprojection.h"
 #include "esp/sensor/VisualSensor.h"
 #include "esp/sim/Simulator.h"
+#include "esp/gfx/GaussianSplattingRenderer.h"
 
 #ifdef ESP_BUILD_WITH_BACKGROUND_RENDERER
 #include "BackgroundRenderer.h"
@@ -51,11 +52,14 @@ void Renderer::setupMagnumFeatures() {
 }
 
 struct Renderer::Impl {
+  std::unique_ptr<GaussianSplattingRenderer> gsRenderer_;
+
   explicit Impl(WindowlessContext* context, Flags flags)
       : context_{context},
         depthShader_{nullptr},
         flags_{flags},
-        mesh_{Cr::Containers::NullOpt} {
+        mesh_{Cr::Containers::NullOpt},
+        gsRenderer_{nullptr} {
     setupMagnumFeatures();
 
 #ifdef ESP_BUILD_WITH_BACKGROUND_RENDERER
@@ -75,6 +79,7 @@ struct Renderer::Impl {
             scene::SceneGraph& sceneGraph,
             RenderCamera::Flags flags) {
     acquireGlContext();
+    //printf("%%%%%%%%%%%%%%%%%%%%%%%%%\n");
     for (auto& it : sceneGraph.getDrawableGroups()) {
       // TODO: remove || true and NOLINT below
       // NOLINTNEXTLINE (readability-simplify-boolean-expr)
@@ -92,6 +97,7 @@ struct Renderer::Impl {
                 "Renderer::Impl::draw(): SemanticSensor observation requested "
                 "but no SemanticSceneGraph is loaded");
     }
+    //out printf("&&&&&&&&&&&&&&&&&&&&&&&&&\n");
     visualSensor.drawObservation(sim);
   }
 
@@ -331,6 +337,7 @@ struct Renderer::Impl {
     RenderTarget::Flags renderTargetFlags = {};
     switch (sensor.specification()->sensorType) {
       case sensor::SensorType::Color:
+      {
         CORRADE_ASSERT(
             !(flags_ & Flag::NoTextures),
             "Renderer::Impl::bindRenderTarget(): Tried to setup a color "
@@ -339,13 +346,20 @@ struct Renderer::Impl {
         renderTargetFlags |= RenderTarget::Flag::RgbaAttachment;
         // TODO complete support for other camera types (fisheye,
         // equirectanguular) to use hbao.
-        if ((sensor.canUseHBAO()) &&
-            (flags_ & Renderer::Flag::HorizonBasedAmbientOcclusion)) {
+        //if ((sensor.canUseHBAO()) &&
+        //    (flags_ & Renderer::Flag::HorizonBasedAmbientOcclusion)) {
           // force depth texture for Color sensor, needed for HBAO
           renderTargetFlags |= RenderTarget::Flag::DepthTextureAttachment;
-          renderTargetFlags |= RenderTarget::Flag::HorizonBasedAmbientOcclusion;
-        }
+          //renderTargetFlags |= RenderTarget::Flag::HorizonBasedAmbientOcclusion;
+        //}
+
+        //bool gsIsActive = (gsRenderer_ && 1/*&& gsRenderer_->isLoaded()*/); // 假设 isLoaded 已实现  //暂时
+        //printf("$$$$$$$$$$$$$$$$$$$$$$$$$ %p $$$$$$$$$$$$$$$$$$$$$$$$$\n", gsRenderer_.get());
+        //if (gsIsActive) {
+            renderTargetFlags |= RenderTarget::Flag::CudaDepthAttachment;    //此处逻辑不完整
+        //}
         break;
+      }
 
       case sensor::SensorType::Depth:
         if (bindingFlags & Flag::VisualizeTexture) {
@@ -522,5 +536,28 @@ void Renderer::applyGaussianFiltering(CubeMap& target,
   pimpl_->applyGaussianFiltering(target, helper, type);
 }
 
+void Renderer::loadGaussianSplattingModel(const std::string& plyFilePath) {
+  pimpl_->acquireGlContext(); // Ensure we have the GL context
+  if (!pimpl_->gsRenderer_) {
+    ESP_DEBUG() << "Creating GaussianSplattingRenderer instance.";
+    pimpl_->gsRenderer_ = std::make_unique<GaussianSplattingRenderer>();
+  }
+  pimpl_->gsRenderer_->loadFromFile(plyFilePath);
+}
+
+bool Renderer::hasActiveGaussianSplattingModel() const {
+  if (!pimpl_->gsRenderer_) {
+    return false;
+  }
+  return pimpl_->gsRenderer_->hasGaussians();
+}
+
+void Renderer::renderGaussianSplattingModel(gfx::RenderCamera& camera, gfx::RenderTarget& renderTarget) {
+  pimpl_->acquireGlContext();
+  ESP_CHECK(hasActiveGaussianSplattingModel(), "renderGaussianSplattingModel called with no active model.");
+  
+  // Now we receive the RenderTarget directly, no need to get it from the sensor.
+  pimpl_->gsRenderer_->render(camera, renderTarget);
+}
 }  // namespace gfx
 }  // namespace esp

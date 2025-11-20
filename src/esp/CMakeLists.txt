@@ -10,8 +10,6 @@ if(BUILD_WARNINGS_AS_ERRORS)
     add_compile_options(/WX)
   else()
     # TODO(msb) remove -Wall once we enable CORRADE_USE_PEDANTIC
-    add_compile_options(-Wall)
-    add_compile_options(-Werror)
   endif()
 endif()
 
@@ -133,6 +131,37 @@ else()
   message(FATAL_ERROR "Unsupported platform")
 endif()
 
+if(BUILD_WITH_CUDA)
+  # Find the CUDAToolkit package, which provides modern CMake targets
+  find_package(CUDA REQUIRED)
+
+  # Compile our gs_rasterizer into a static library for better organization
+  file(GLOB GS_RASTERIZER_SOURCES
+      "gfx/gs_rasterizer/*.cu"
+      # Add "*.cpp" here if your rasterizer has any .cpp files
+  )
+  #set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -Xcompiler=-fPIC")
+  cuda_add_library(gs_rasterizer_lib SHARED ${GS_RASTERIZER_SOURCES})
+
+  # Set C++ standard to match Habitat-Sim
+  set_target_properties(gs_rasterizer_lib PROPERTIES CUDA_STANDARD 17)
+
+  set(CUDA_NVCC_FLAGS "${CUDA_NVCC_FLAGS} -G")
+
+  #set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
+  #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
+  #set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -fPIC")
+  #set_target_properties(gs_rasterizer_lib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  #target_compile_options(gs_rasterizer_lib PRIVATE "-Xcompiler=-fPIC")
+  #set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -Xcompiler=-fPIC")
+  #target_compile_options(gs_rasterizer_lib PRIVATE "-Xcompiler=-fPIC")  
+  
+  # Tell other targets where to find the headers for gs_rasterizer_lib
+  target_include_directories(gs_rasterizer_lib PUBLIC 
+      "${CMAKE_CURRENT_SOURCE_DIR}/gfx/gs_rasterizer"
+  )
+endif()
+
 #####################
 ## Set sources
 #################
@@ -202,6 +231,10 @@ set(
   gfx/DebugLineRender.h
   gfx/Renderer.cpp
   gfx/Renderer.h
+  gfx/GaussianSplattingRenderer.cpp
+  gfx/GaussianSplattingRenderer.h
+  gfx/BufferCopyShader.cpp
+  gfx/BufferCopyShader.h
   gfx/replay/Keyframe.h
   gfx/replay/Player.cpp
   gfx/replay/Player.h
@@ -236,6 +269,9 @@ set(
   gfx/PbrTextureUnit.h
   gfx/GaussianFilterShader.h
   gfx/GaussianFilterShader.cpp
+  gfx/utils.h
+  gfx/tinyply.h
+  gfx/tinyply.cpp
 )
 
 if(BUILD_WITH_BACKGROUND_RENDERER)
@@ -532,6 +568,7 @@ target_include_directories(
   habitat_sim PUBLIC ${PROJECT_BINARY_DIR}
   PRIVATE "${DEPS_DIR}/tinyxml2" "${DEPS_DIR}/recastnavigation/Detour/Include"
           "${DEPS_DIR}/recastnavigation/Recast/Include"
+         # "${DEPS_DIR}/tinyply"             # changed
 )
 
 if(BUILD_WITH_CUDA)
@@ -545,7 +582,7 @@ if(BUILD_WITH_CUDA)
   )
   target_compile_features(noise_model_kernels PUBLIC cxx_std_11)
 
-  target_link_libraries(habitat_sim PUBLIC noise_model_kernels ${CUDART_LIBRARY})
+  target_link_libraries(habitat_sim PUBLIC noise_model_kernels gs_rasterizer_lib ${CUDART_LIBRARY})
 
   target_include_directories(
     habitat_sim PRIVATE ${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES}

@@ -1,0 +1,138 @@
+/home/echo/Research/vlnce/habitat-sim/setup.py:432: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  assert StrictVersion(
+/home/echo/Research/vlnce/habitat-sim/setup.py:434: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  ) >= StrictVersion("3.9"), "Must use python 3.9 or newer"
+/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/_distutils/dist.py:289: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+running build_ext
+Using absolute rpath
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility 
+-- ZSTD VERSION: 1.5.0
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is disabled
+-- Shared libraries disabled
+-- Looking for ZLIB...
+-- Checking for module 'zzip-zlib-config'
+--   Package 'zzip-zlib-config', required by 'virtual:world', not found
+-- Found ZLIB: optimized;/usr/lib/x86_64-linux-gnu/libz.so;debug;/usr/lib/x86_64-linux-gnu/libz.so
+-- Build an import-only version of Assimp.
+-- Enabled importer formats: AMF 3DS AC ASE ASSBIN B3D BVH COLLADA DXF CSM HMP IRRMESH IRR LWO LWS MD2 MD3 MD5 MDC MDL NFF NDO OFF OBJ OGRE OPENGEX PLY MS3D COB BLEND IFC XGL FBX Q3D Q3BSP RAW SIB SMD STL TERRAGEN 3D X X3D GLTF 3MF MMD STEP
+-- Disabled importer formats:
+-- Enabled exporter formats:
+-- Disabled exporter formats: 3DS ASSBIN ASSXML COLLADA OBJ OPENGEX PLY FBX STL X X3D GLTF 3MF ASSJSON STEP
+-- Found PythonInterp: /home/echo/miniconda3/envs/habitat/bin/python (found suitable version "3.9.24", minimum required is "3.9") 
+-- Bindings being generated for python at /home/echo/miniconda3/envs/habitat/bin/python
+-- pybind11 v2.11.1 
+-- Found PythonInterp: /home/echo/miniconda3/envs/habitat/bin/python (found suitable version "3.9.24", minimum required is "3.6") 
+Linux
+CMake Warning (dev) at /home/echo/miniconda3/envs/habitat/share/cmake-3.14/Modules/FindOpenGL.cmake:272 (message):
+  Policy CMP0072 is not set: FindOpenGL prefers GLVND by default when
+  available.  Run "cmake --help-policy CMP0072" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  FindOpenGL found both a legacy GL library:
+
+    OPENGL_gl_LIBRARY: /usr/lib/x86_64-linux-gnu/libGL.so
+
+  and GLVND libraries for OpenGL and GLX:
+
+    OPENGL_opengl_LIBRARY: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+    OPENGL_glx_LIBRARY: /usr/lib/x86_64-linux-gnu/libGLX.so
+
+  OpenGL_GL_PREFERENCE has not been set to "GLVND" or "LEGACY", so for
+  compatibility with CMake 3.10 and below the legacy GL library will be used.
+Call Stack (most recent call first):
+  deps/bullet3/CMakeLists.txt:312 (FIND_PACKAGE)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+OPENGL FOUND
+/usr/lib/x86_64-linux-gnu/libGL.so/usr/lib/x86_64-linux-gnu/libGLU.so
+-- OpenEXR is configuring as a cmake subproject
+-- Imath was not found, installing from https://github.com/AcademySoftwareFoundation/Imath.git (v3.1.9)
+-- Imath is configuring as a cmake sub project
+-- Configure Imath 3.1.9, library API version: 29.8.0
+-- pkg-config generation disabled
+-- Imath interface dirs $<BUILD_INTERFACE:/home/echo/Research/vlnce/habitat-sim/build/_deps/imath-src/src/Imath>;$<BUILD_INTERFACE:/home/echo/Research/vlnce/habitat-sim/build/_deps/imath-build/config>;$<INSTALL_INTERFACE:include>;$<INSTALL_INTERFACE:include/Imath>
+-- -- pkg-config generation disabled
+-- Configure OpenEXR 3.1.8, library API version: 30.8.1
+-- Using X11 for window creation
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility Main TestSuite 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility PluginManager 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src   
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility PluginManager 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade AnyImageImporter 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade AnyImageImporter 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  MeshTools Trade GL Primitives 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade GL MeshTools 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  TextureTools GL Text 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade GL MeshTools AnyImageImporter 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src   
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  GL SceneGraph Shaders 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src   
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  GL SceneGraph 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility PluginManager 
+-- Warning: this does not have an effect - use NO_SYSTEM_FROM_IMPORTED if using imported targets
+-- Could NOT find Magnum (missing: Sdl2Application) 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  GL WindowlessEglApplication 
+-- Could NOT find Magnum (missing: WindowlessGlxApplication) 
+-- Warning: this does not have an effect - use NO_SYSTEM_FROM_IMPORTED if using imported targets
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility Main PluginManager TestSuite 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  Trade GL MeshTools Primitives SceneGraph Shaders AnyImageImporter AnySceneImporter MaterialTools DebugTools SceneTools AnyImageConverter 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility Main 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  GL SceneGraph Shaders 
+-- Found MagnumIntegration: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum-integration/src  found components:  Bullet 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility Main PluginManager 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  MeshTools Trade GL Primitives 
+-- Found Corrade: /home/echo/Research/vlnce/habitat-sim/src/deps/corrade/src  found components:  Containers rc Utility Main 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src   
+-- Found MagnumIntegration: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum-integration/src  found components:  Eigen 
+-- Found Magnum: /home/echo/Research/vlnce/habitat-sim/src/deps/magnum/src  found components:  GL WindowlessEglApplication 
+CMake Error at esp/CMakeLists.txt:138 (find_package):
+  By not providing "FindCUDAToolkit.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "CUDAToolkit", but CMake did not find one.
+
+  Could not find a package configuration file provided by "CUDAToolkit" with
+  any of the following names:
+
+    CUDAToolkitConfig.cmake
+    cudatoolkit-config.cmake
+
+  Add the installation prefix of "CUDAToolkit" to CMAKE_PREFIX_PATH or set
+  "CUDAToolkit_DIR" to a directory containing one of the above files.  If
+  "CUDAToolkit" provides a separate development package or SDK, be sure it
+  has been installed.
+
+
+-- Configuring incomplete, errors occurred!
+See also "/home/echo/Research/vlnce/habitat-sim/build/CMakeFiles/CMakeOutput.log".
+Traceback (most recent call last):
+  File "/home/echo/Research/vlnce/habitat-sim/setup.py", line 441, in <module>
+    setup(
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/__init__.py", line 115, in setup
+    return distutils.core.setup(**attrs)
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/_distutils/core.py", line 186, in setup
+    return run_commands(dist)
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+    dist.run_commands()
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/_distutils/dist.py", line 1002, in run_commands
+    self.run_command(cmd)
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/dist.py", line 1102, in run_command
+    super().run_command(command)
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
+    cmd_obj.run()
+  File "/home/echo/Research/vlnce/habitat-sim/setup.py", line 259, in run
+    self.build_extension(ext)
+  File "/home/echo/Research/vlnce/habitat-sim/setup.py", line 346, in build_extension
+    subprocess.check_call(
+  File "/home/echo/miniconda3/envs/habitat/lib/python3.9/subprocess.py", line 373, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['cmake', '-DBUILD_PYTHON_BINDINGS=ON', '-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/echo/Research/vlnce/habitat-sim/src_python/habitat_sim/_ext', '-DPYTHON_EXECUTABLE=/home/echo/miniconda3/envs/habitat/bin/python', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DREL_BUILD_RPATH=OFF', '-DCMAKE_BUILD_TYPE=RelWithDebInfo', '-GNinja', '-DBUILD_GUI_VIEWERS=ON', '-DBUILD_TEST=OFF', '-DBUILD_WITH_BULLET=ON', '-DBUILD_WITH_CUDA=ON', '-DBUILD_BASIS_COMPRESSOR=OFF', '-DBUILD_WITH_AUDIO=OFF', '/home/echo/Research/vlnce/habitat-sim/src']' returned non-zero exit status 1.

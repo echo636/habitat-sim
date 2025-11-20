@@ -81,7 +81,6 @@ bool FisheyeSensor::drawObservation(sim::Simulator& sim) {
   if (!hasRenderTarget()) {
     return false;
   }
-
   renderToCubemapTexture(sim);
 
   switch (fisheyeSensorSpec_->fisheyeModelType) {

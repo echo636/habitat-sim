@@ -137,7 +137,13 @@ void finalInitRenderer(py::class_<Renderer, Renderer::ptr>& renderer) {
             self.bindRenderTarget(visualSensor, Renderer::Flags{flags});
           },
           R"(Binds a RenderTarget to the sensor)", "visualSensor"_a,
-          "flags"_a = Renderer::Flag{});
+          "flags"_a = Renderer::Flag{})
+    .def("load_gaussian_splatting_model", 
+         &Renderer::loadGaussianSplattingModel,
+         "filepath"_a,
+         "Load a Gaussian Splatting model from a .ply file.")
+    
+    .def("has_active_gaussian_splatting_model", &Renderer::hasActiveGaussianSplattingModel);
 
 }  // finalInitRenderer
 

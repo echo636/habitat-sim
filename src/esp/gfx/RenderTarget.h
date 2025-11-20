@@ -7,6 +7,7 @@
 
 #include <Corrade/Containers/EnumSet.h>
 #include <Magnum/Magnum.h>
+#include <Magnum/GL/Texture.h>
 
 #include "esp/core/Esp.h"
 
@@ -57,6 +58,8 @@ class RenderTarget {
      * Enable HBAO visual effect that adds soft shadows to corners and crevices.
      */
     HorizonBasedAmbientOcclusion = 1 << 3,
+
+    CudaDepthAttachment = 1 << 4,
   };
 
   typedef Corrade::Containers::EnumSet<Flag> Flags;
@@ -169,11 +172,18 @@ class RenderTarget {
    */
   Magnum::GL::Texture2D& getDepthTexture();
 
+  //added
+  /**
+   * @brief get the color render buffer
+   */
+  Magnum::GL::Renderbuffer& getColorRenderbuffer();
+
   /**
    * @brief get the object id texture
    */
   Magnum::GL::Texture2D& getObjectIdTexture();
 
+  Magnum::GL::Texture2D& getCudaDepthTexture();
   /**
    * @brief draw HBAO effect if enabled for this render target
    */

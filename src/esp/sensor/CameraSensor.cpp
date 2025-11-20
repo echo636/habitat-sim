@@ -127,7 +127,25 @@ bool CameraSensor::drawObservation(sim::Simulator& sim) {
   if (!hasRenderTarget()) {
     return false;
   }
+  auto renderer = sim.getRenderer();
+  
+  // Check if the renderer has a Gaussian Splatting model loaded
+  if (renderer->hasActiveGaussianSplattingModel()) { // We'll add this new function to Renderer
+      
+      renderTarget().renderEnter();
 
+      // Get the SceneNode to which this sensor is attached. For an agent's sensor,
+      // this node IS the agent's root node.
+      gfx::RenderCamera* renderCamera = this->getRenderCamera();
+      if (renderCamera) { // ALWAYS check if the pointer is not null before using it
+          renderer->renderGaussianSplattingModel(*renderCamera, renderTarget());
+      }
+      
+      renderTarget().renderExit();
+      
+      // Observation has been drawn, so we can return true
+      return true;
+  }
   renderTarget().renderEnter();
 
   gfx::RenderCamera::Flags flags;

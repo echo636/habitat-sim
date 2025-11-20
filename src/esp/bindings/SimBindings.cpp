@@ -147,6 +147,9 @@ void initSimBindings(py::module& m) {
       .def("get_active_scene_graph", &Simulator::getActiveSceneGraph,
            R"(PYTHON DOES NOT GET OWNERSHIP)",
            py::return_value_policy::reference)
+      .def("get_renderer", 
+           &Simulator::getRenderer, 
+           R"(Returns the renderer used for the simulation.)")
       .def("get_active_semantic_scene_graph",
            &Simulator::getActiveSemanticSceneGraph,
            R"(PYTHON DOES NOT GET OWNERSHIP)",

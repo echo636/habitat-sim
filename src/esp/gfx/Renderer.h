@@ -11,14 +11,21 @@
 #include "esp/gfx/WindowlessContext.h"
 #include "esp/scene/SceneGraph.h"
 #include "esp/sensor/VisualSensor.h"
+#include "esp/gfx/GaussianSplattingRenderer.h"
 
 namespace esp {
 namespace sim {
 class Simulator;
 }
 namespace gfx {
+class GaussianSplattingRenderer;
+class RenderTarget;
 class Renderer {
  public:
+  void loadGaussianSplattingModel(const std::string& plyFilePath);
+  bool hasActiveGaussianSplattingModel() const;
+  void renderGaussianSplattingModel(gfx::RenderCamera& camera, gfx::RenderTarget& renderTarget);
+
   enum class Flag {
     /**
      * No textures for the meshes.

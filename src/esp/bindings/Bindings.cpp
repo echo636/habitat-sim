@@ -10,11 +10,17 @@
 #include "esp/core/Esp.h"
 #include "esp/core/RigidState.h"
 #include "esp/gfx/Renderer.h"
+#include <Corrade/Utility/Resource.h>
 
 namespace py = pybind11;
 using py::literals::operator""_a;
 
 PYBIND11_MODULE(habitat_sim_bindings, m) {
+//       static int resourceInitialization = []() {
+//         CORRADE_RESOURCE_INITIALIZE(GfxShaderResources)
+//         CORRADE_RESOURCE_INITIALIZE(PbrIBlImageResources)
+//         return 0;
+//     }();
   m.attr("cuda_enabled") =
 #ifdef ESP_BUILD_WITH_CUDA
       true;

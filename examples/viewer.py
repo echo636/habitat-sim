@@ -192,7 +192,6 @@ class HabitatSimInteractiveViewer(Application):
 
         self.time_since_last_simulation = 0.0
         LoggingContext.reinitialize_from_env()
-        logger.setLevel("INFO")
         self.print_help_text()
 
     def draw_contact_debug(self, debug_line_render: Any):
@@ -354,7 +353,7 @@ class HabitatSimInteractiveViewer(Application):
         sensor_spec: List[habitat_sim.sensor.SensorSpec] = self.cfg.agents[
             self.agent_id
         ].sensor_specifications
-
+    
         agent_config = habitat_sim.agent.AgentConfiguration(
             height=1.5,
             radius=0.1,
@@ -371,6 +370,7 @@ class HabitatSimInteractiveViewer(Application):
         the current simulator instance, reloading the most recently loaded scene
         """
         # configure our sim_settings but then set the agent to our default
+        
         self.cfg = make_cfg(self.sim_settings)
         self.agent_id: int = self.sim_settings["default_agent"]
         self.cfg.agents[self.agent_id] = self.default_agent_config()
@@ -400,6 +400,21 @@ class HabitatSimInteractiveViewer(Application):
                     self.tiled_sims[i].config.sim_cfg.scene_id = "NONE"
                 self.tiled_sims[i].reconfigure(self.cfg)
 
+        gs_ply_file = self.sim_settings.get("gs_ply_file")
+
+        # Check if a valid file path was provided.
+        if gs_ply_file and gs_ply_file.lower() != "none":
+            # Check if the file actually exists to prevent crashes.
+            if not os.path.exists(gs_ply_file):
+                raise FileNotFoundError(
+                    f"The specified Gaussian Splatting file does not exist: {gs_ply_file}"
+                )
+            
+            # This is the key call that initializes your C++ gsRenderer_ and loads the data.
+            renderer = self.sim.get_renderer()
+            renderer.load_gaussian_splatting_model(gs_ply_file)
+            print(f"Successfully loaded Gaussian Splatting model: {gs_ply_file}")
+        
         # post reconfigure
         self.default_agent = self.sim.get_agent(self.agent_id)
         self.render_camera = self.default_agent.scene_node.node_sensor_suite.get(
@@ -687,6 +702,7 @@ class HabitatSimInteractiveViewer(Application):
             event.pointers & Application.Pointer.MOUSE_LEFT
             and self.mouse_interaction == MouseMode.LOOK
         ):
+            
             agent = self.sim.agents[self.agent_id]
             delta = self.get_mouse_position(event.relative_position) / 2
             action = habitat_sim.agent.ObjectControls()
@@ -699,7 +715,7 @@ class HabitatSimInteractiveViewer(Application):
             action = habitat_sim.agent.ObjectControls()
             sensors = list(self.default_agent.scene_node.subtree_sensors.values())
             [action(s.object, "look_down", act_spec(delta.y), False) for s in sensors]
-
+            
         # if interactive mode is TRUE -> GRAB MODE
         elif self.mouse_interaction == MouseMode.GRAB and self.mouse_grabber:
             # update location of grabbed object
@@ -1201,6 +1217,14 @@ if __name__ == "__main__":
         type=int,
         help="Vertical resolution of the window.",
     )
+    parser.add_argument(
+        "--gs-ply-file",
+        type=str,
+        default=None,
+        help="Path to a 3D Gaussian Splatting .ply model file. If provided, "
+             "this will enable the GS renderer and load the specified model, "
+             "ignoring the --scene argument.",
+    )
 
     args = parser.parse_args()
 
@@ -1213,6 +1237,8 @@ if __name__ == "__main__":
 
     # Setting up sim_settings
     sim_settings: Dict[str, Any] = default_sim_settings
+    sim_settings["scene"] = args.scene
+    sim_settings["gs_ply_file"] = args.gs_ply_file
     sim_settings["scene"] = args.scene
     sim_settings["scene_dataset_config_file"] = args.dataset
     sim_settings["enable_physics"] = not args.disable_physics

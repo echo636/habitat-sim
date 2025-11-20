@@ -290,6 +290,14 @@ class CMakeBuild(build_ext):
         ), f"Debug and Build-Type flags conflict: {self.debug}, {build_type}"
         if build_type is None:
             build_type = "Debug" if self.debug else "RelWithDebInfo"
+
+        print("\n" + "="*80)
+        print("!!! FORCING DEBUG BUILD FOR CUDA-GDB !!!")
+        print(f"!!! Original build_type was: {build_type}")
+        build_type = "Debug"
+        print(f"!!! Overriding to: {build_type}")
+        print("="*80 + "\n")
+        
         build_args = ["--config", build_type]
 
         cmake_args += ["-DCMAKE_BUILD_TYPE=" + build_type]
@@ -305,6 +313,14 @@ class CMakeBuild(build_ext):
         # specified.
         if not has_ninja() or self.parallel:
             build_args += ["-j{}".format(self.parallel) if self.parallel else "-j"]
+
+        #if has_ninja():
+        #    print("--- Forcing single-threaded build for debugging (-j1) ---")
+        #    build_args += ["-j1"]
+        #elif self.parallel:
+        #    build_args += ["-j{}".format(self.parallel)]
+        #else:
+        #    build_args += ["-j"]
 
         cmake_args += [
             "-DBUILD_GUI_VIEWERS={}".format("ON" if not args.headless else "OFF")
